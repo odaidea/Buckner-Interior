@@ -1,5 +1,22 @@
 const byId = id => document.getElementById(id);
-const names = [...floors.map(floor => floor.name), 'Exterior & site'];
+const mezzanine = {
+  name: 'Basement Mezzanine',
+  box: [0, 0, 1448, 1086],
+  rooms: [{
+    name: 'Store',
+    rect: [770, 51, 1099, 910],
+    views: [{ file: 'mezzanine-store-1.webp' }, { file: 'mezzanine-store-2.webp' }]
+  }]
+};
+const levels = floors.map((floor, i) => ({
+  floor, route: String(i), name: floor.name, image: 'floor'+i+'.webp',
+  details: 'plans.html#floor'+i, label: 'Measured plan'
+}));
+levels.splice(1, 0, {
+  floor: mezzanine, route: 'mezzanine', name: mezzanine.name,
+  image: 'mezzanine-plan.webp', details: 'plans.html#mezzanine', label: 'Storage plan'
+});
+levels.push({route: '4', name: 'Exterior & site', details: 'landscape.html', label: 'Landscape details'});
 const dialog = byId('gallery');
 let current, rooms, selected, slide, opener;
 const documents = {'plans':'Measured plans','stair':'External staircase','finishes':'Materials & finishes','landscape':'Landscape & planting','electrical':'Electrical drawings','quantities':'Preliminary quantities','rooms':'Room design notes'};
@@ -10,18 +27,18 @@ Object.entries(documents).forEach(([slug,label])=>{
 });
 function render(){
   const raw=location.hash.slice(1);
-  current=/^[0-4]$/.test(raw)?Number(raw):1;
+  current=levels.find(level=>level.route===raw) || levels.find(level=>level.route==='1');
   if(dialog.open) dialog.close();
-  const floor=floors[current];
-  byId('measured').href=floor?'plans.html#floor'+current:'landscape.html';
-  byId('measured').textContent=floor?'Measured plan':'Landscape details';
+  const floor=current.floor;
+  byId('measured').href=current.details;
+  byId('measured').textContent=current.label;
   rooms=floor?floor.rooms:exterior;
-  byId('level').textContent=names[current];
+  byId('level').textContent=current.name;
   byId('levels').replaceChildren();
-  names.forEach((name,i)=>{
+  levels.forEach(level=>{
     const link=document.createElement('a');
-    link.href='#'+i;link.textContent=name;
-    if(i===current) link.setAttribute('aria-current','page');
+    link.href='#'+level.route;link.textContent=level.name;
+    if(level===current) link.setAttribute('aria-current','page');
     byId('levels').append(link);
   });
   byId('drawing').replaceChildren();byId('list').replaceChildren();
@@ -33,7 +50,7 @@ function render(){
     map=document.createElement('div');map.className='map';
     map.style.aspectRatio=(right-left)+'/'+(bottom-top);
     map.style.width='min(100%, calc(min(480px, 65vh) * '+((right-left)/(bottom-top))+'))';
-    const plan=new Image();plan.src='assets/floor'+current+'.webp';plan.alt=names[current]+' measured floor plan';
+    const plan=new Image();plan.src='assets/'+current.image;plan.alt=current.name+' floor plan';
     map.append(plan);canvas.append(map);byId('drawing').append(canvas);
   }else{
     const cover=new Image();cover.src='assets/p2-1.webp';cover.alt='Proposed Buckner Ethiopia exterior';cover.className='sitephoto';byId('drawing').append(cover);
@@ -53,8 +70,8 @@ function render(){
 }
 function openRoom(index,button){
   selected=rooms[index];slide=0;opener=button;
-  byId('locationLabel').textContent=names[current];byId('roomTitle').textContent=selected.name;
-  dialog.setAttribute('aria-labelledby','roomTitle');byId('close').textContent=current===4?'Back to site views':'Back to plan';
+  byId('locationLabel').textContent=current.name;byId('roomTitle').textContent=selected.name;
+  dialog.setAttribute('aria-labelledby','roomTitle');byId('close').textContent=!current.floor?'Back to site views':'Back to plan';
   showView();dialog.showModal();
 }
 function showView(){
@@ -71,7 +88,7 @@ function showView(){
   const grouped={10:9,11:9,12:9,14:13,16:15,18:17,23:24,35:34,36:34};
   const notePage=grouped[page]||page;
   const link=byId('source');
-  link.href=notes.includes(notePage)?'rooms.html#p'+notePage:page>=71?'landscape.html':page>=65?'stair.html':current<4?'plans.html#floor'+current:'landscape.html';
+  link.href=notes.includes(notePage)?'rooms.html#p'+notePage:page>=71?'landscape.html':page>=65?'stair.html':current.details;
   link.textContent=notes.includes(notePage)?'Room & space notes':'View technical details';
 }
 byId('close').onclick=()=>dialog.close();
