@@ -619,7 +619,20 @@ const floors = [
           129,
           214
         ],
-        "views": [],
+        "views": [
+          {
+            "file": "p34-1.webp",
+            "page": 34
+          },
+          {
+            "file": "p35-1.webp",
+            "page": 35
+          },
+          {
+            "file": "p36-1.webp",
+            "page": 36
+          }
+        ],
         "note": ""
       }
     ]
