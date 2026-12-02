@@ -2,10 +2,10 @@ const byId = id => document.getElementById(id);
 const names = [...floors.map(floor => floor.name), 'Exterior & site'];
 const dialog = byId('gallery');
 let current, rooms, selected, slide, opener;
-const links = ['Steel staircase','Materials & finishes','Colour palettes','Landscape','Electrical layouts','Preliminary BOQ'];
-[65,67,69,71,73,77].forEach((page,i) => {
-  const link = document.createElement('a');
-  link.href = 'proposal.pdf#page='+page; link.textContent = links[i]; link.target='_blank'; link.rel='noopener';
+const documents = {'plans':'Measured plans','stair':'External staircase','finishes':'Materials & finishes','landscape':'Landscape & planting','electrical':'Electrical drawings','quantities':'Preliminary quantities','rooms':'Room design notes'};
+Object.entries(documents).forEach(([slug,label])=>{
+  const link=document.createElement('a');
+  link.href=slug+'.html';link.textContent=label;
   byId('documents').append(link);
 });
 function render(){
@@ -13,6 +13,8 @@ function render(){
   current=/^[0-4]$/.test(raw)?Number(raw):1;
   if(dialog.open) dialog.close();
   const floor=floors[current];
+  byId('measured').href=floor?'plans.html#floor'+current:'landscape.html';
+  byId('measured').textContent=floor?'Measured plan':'Landscape details';
   rooms=floor?floor.rooms:exterior;
   byId('level').textContent=names[current];
   byId('levels').replaceChildren();
@@ -64,7 +66,13 @@ function showView(){
     byId('count').textContent=(slide+1)+' / '+selected.views.length;
     byId('prev').disabled=slide===0;byId('next').disabled=slide===selected.views.length-1;
   }
-  byId('source').href='proposal.pdf#page='+(view?view.page:[8,21,38,55][current]);
+  const page=view?.page;
+  const notes=[2,3,4,5,6,8,9,13,15,17,19,21,24,25,26,27,28,29,33,34];
+  const grouped={10:9,11:9,12:9,14:13,16:15,18:17,23:24,35:34,36:34};
+  const notePage=grouped[page]||page;
+  const link=byId('source');
+  link.href=notes.includes(notePage)?'rooms.html#p'+notePage:page>=71?'landscape.html':page>=65?'stair.html':current<4?'plans.html#floor'+current:'landscape.html';
+  link.textContent=notes.includes(notePage)?'Room & space notes':'View technical details';
 }
 byId('close').onclick=()=>dialog.close();
 dialog.onclose=()=>opener?.focus();
