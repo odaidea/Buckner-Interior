@@ -11,7 +11,7 @@ const floors = [
       {
         "name": "Meeting hall \u00b7 Room 1",
         "rect": [
-          183,
+          173,
           140,
           254,
           175
@@ -39,7 +39,7 @@ const floors = [
       {
         "name": "Meeting hall \u00b7 Room 2",
         "rect": [
-          183,
+          173,
           175,
           254,
           209
@@ -67,7 +67,7 @@ const floors = [
       {
         "name": "Dining area",
         "rect": [
-          188,
+          176,
           249,
           255,
           281
@@ -87,9 +87,9 @@ const floors = [
       {
         "name": "Kitchen",
         "rect": [
-          188,
+          178,
           282,
-          223,
+          213,
           320
         ],
         "views": [
@@ -107,8 +107,8 @@ const floors = [
       {
         "name": "Store & distribution",
         "rect": [
-          224,
-          282,
+          215,
+          285,
           255,
           320
         ],
@@ -127,7 +127,7 @@ const floors = [
       {
         "name": "Storekeeper office",
         "rect": [
-          225,
+          215,
           212,
           255,
           247
@@ -140,7 +140,7 @@ const floors = [
         "rect": [
           183,
           211,
-          224,
+          214,
           225
         ],
         "views": [
@@ -154,9 +154,9 @@ const floors = [
       {
         "name": "Toilets",
         "rect": [
-          167,
+          160,
           225,
-          187,
+          177,
           248
         ],
         "views": [],
@@ -165,10 +165,10 @@ const floors = [
       {
         "name": "Parking courtyard",
         "rect": [
-          45,
-          87,
-          177,
-          209
+          55,
+          157,
+          156,
+          215
         ],
         "views": [
           {
@@ -280,10 +280,10 @@ const floors = [
       {
         "name": "Finance Coordinator",
         "rect": [
-          186,
-          62,
-          238,
-          109
+          192,
+          65,
+          239,
+          112
         ],
         "views": [
           {
@@ -316,7 +316,7 @@ const floors = [
       {
         "name": "Visitor waiting area",
         "rect": [
-          185,
+          189,
           110,
           238,
           142
@@ -332,7 +332,7 @@ const floors = [
       {
         "name": "Finance Manager",
         "rect": [
-          194,
+          191,
           144,
           238,
           197
@@ -353,9 +353,9 @@ const floors = [
         "name": "Logistics Coordinator",
         "rect": [
           120,
-          155,
+          164,
           153,
-          198
+          194
         ],
         "views": [
           {
@@ -373,9 +373,9 @@ const floors = [
         "name": "Store",
         "rect": [
           120,
-          128,
-          152,
-          154
+          132,
+          162,
+          148
         ],
         "views": [],
         "note": ""
@@ -384,9 +384,9 @@ const floors = [
         "name": "WCs",
         "rect": [
           154,
-          169,
-          181,
-          198
+          160,
+          190,
+          195
         ],
         "views": [
           {
@@ -401,8 +401,8 @@ const floors = [
         "rect": [
           121,
           98,
-          170,
-          127
+          176,
+          132
         ],
         "views": [
           {
@@ -452,8 +452,8 @@ const floors = [
         "name": "Main entrance",
         "rect": [
           120,
-          34,
-          165,
+          38,
+          190,
           54
         ],
         "views": [
@@ -636,9 +636,9 @@ const floors = [
       {
         "name": "FHC Director",
         "rect": [
-          47,
-          60,
-          142,
+          38,
+          65,
+          150,
           130
         ],
         "views": [
@@ -656,9 +656,9 @@ const floors = [
       {
         "name": "Executive Manager",
         "rect": [
-          154,
+          148,
           132,
-          218,
+          220,
           297
         ],
         "views": [
@@ -680,9 +680,9 @@ const floors = [
       {
         "name": "Meeting room / Multipurpose",
         "rect": [
-          46,
-          194,
-          112,
+          36,
+          190,
+          108,
           298
         ],
         "views": [
@@ -704,9 +704,9 @@ const floors = [
       {
         "name": "Full bathroom",
         "rect": [
-          114,
-          249,
-          152,
+          108,
+          240,
+          144,
           298
         ],
         "views": [
