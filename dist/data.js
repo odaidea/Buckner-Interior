@@ -458,6 +458,14 @@ const floors = [
         ],
         "views": [
           {
+            "file": "p1-1.webp",
+            "page": 1
+          },
+          {
+            "file": "p2-1.webp",
+            "page": 2
+          },
+          {
             "file": "p3-1.webp",
             "page": 3
           }
