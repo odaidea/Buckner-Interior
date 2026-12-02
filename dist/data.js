@@ -238,7 +238,7 @@ const floors = [
     ],
     "rooms": [
       {
-        "name": "Reception / Office Manager",
+        "name": "Reception",
         "rect": [
           121,
           56,
@@ -278,7 +278,7 @@ const floors = [
         "note": ""
       },
       {
-        "name": "Finance Coordinator",
+        "name": "Office Manager",
         "rect": [
           192,
           65,
@@ -330,7 +330,7 @@ const floors = [
         "note": ""
       },
       {
-        "name": "Finance Manager",
+        "name": "Finance Coordinator",
         "rect": [
           191,
           144,
@@ -691,7 +691,7 @@ const floors = [
         "note": ""
       },
       {
-        "name": "Meeting room / Multipurpose",
+        "name": "Finance Manager",
         "rect": [
           36,
           190,
